@@ -16,6 +16,10 @@ impl IntoResponse for AppError {
       DomainError::Infrastructure(e) => {
         tracing::error!(error = %e, "infrastructure error");
         (StatusCode::INTERNAL_SERVER_ERROR, "internal server error".to_string())
+      },
+      DomainError::InsufficientFunds => {
+        tracing::error!(error = "insufficient funds");
+        (StatusCode::INTERNAL_SERVER_ERROR, "internal server error".to_string())
       }
     };
     (status, Json(json!({ "error": msg }))).into_response()

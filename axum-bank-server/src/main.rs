@@ -1,13 +1,7 @@
 use std::sync::Arc;
 
 use axum_bank_server::{
-  domain::repositories::account_repository::AccountRepository,
-  app_state::AppState,
-  application::use_cases::create_account::CreateAccountUseCase,
-  application::use_cases::get_account::GetAccountUseCase,
-  application::use_cases::deposit::DepositUseCase,
-  config::Config,
-  infrastructure::{
+  app_state::AppState, application::use_cases::{create_account::CreateAccountUseCase, deposit::DepositUseCase, get_account::GetAccountUseCase, transfer::TransferUseCase, withdraw::WithdrawUseCase}, config::Config, domain::repositories::account_repository::AccountRepository, infrastructure::{
     http::router::build_router,
     persistence::pg_account_repository::PgAccountRepository,
   },
@@ -30,13 +24,15 @@ async fn main() -> anyhow::Result<()> {
   let create_account_uc = Arc::new(CreateAccountUseCase::new(Arc::clone(&repo)));
   let get_account_uc = Arc::new(GetAccountUseCase::new(Arc::clone(&repo)));
   let deposit_uc = Arc::new(DepositUseCase::new(Arc::clone(&repo)));
-  let transfer_uc = Arc::new(TransferUseCase::new(repo));
+  let transfer_uc = Arc::new(TransferUseCase::new(Arc::clone(&repo)));
+  let withdraw_uc = Arc::new(WithdrawUseCase::new(repo));
 
   let state = AppState {
     create_account: create_account_uc,
     get_account: get_account_uc,
     deposit: deposit_uc,
-    transfer: transfer_uc
+    transfer: transfer_uc,
+    withdraw: withdraw_uc
   };
 
   let app = build_router(state);

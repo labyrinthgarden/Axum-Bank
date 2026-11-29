@@ -17,3 +17,8 @@
 *.swo
 .DS_Store
 Thumbs.db
+
+# Postman
+.postman/environments/
+.postman/globals/
+**/*.postman_environment.json

@@ -1,7 +1,6 @@
 use std::sync::Arc;
 use chrono::Utc;
 use uuid::Uuid;
-use rust_decimal::Decimal;
 
 use crate::domain::account::Account;
 use crate::domain::errors::DomainError;
