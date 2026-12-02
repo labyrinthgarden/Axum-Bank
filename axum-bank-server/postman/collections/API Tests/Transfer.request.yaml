@@ -1,0 +1,11 @@
+$kind: http-request
+url: 0.0.0.0:3000/accounts/ef0357dc-4505-494a-a566-774a42418d04/transfer
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "account_to_id":"477eaa5e-83be-49a2-a2de-7bbbb4f686df",
+      "amount_cents": 50
+    }
+order: 5000

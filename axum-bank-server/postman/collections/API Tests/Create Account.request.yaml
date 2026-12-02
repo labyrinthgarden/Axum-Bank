@@ -1,0 +1,15 @@
+$kind: http-request
+url: 0.0.0.0:3000/accounts
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "owner_name": "Rodion Raskolnikov"
+    }
+settings:
+  disabledSystemHeaders:
+    - content-type
+order: 1000

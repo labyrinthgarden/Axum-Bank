@@ -7,7 +7,7 @@ mod layouts;
 mod components;
 
 use layouts::MainLayout;
-use pages::{LoginPage,RegisterPage,HomePage,ProfilePage,DepositPage,TransferPage,TransactionsPage,InsightsPage,NotFoundPage};
+use pages::{LoginPage,RegisterPage,HomePage,ProfilePage,DepositPage,WithdrawPage,TransferPage,TransactionsPage,InsightsPage,NotFoundPage};
 use routes::Route;
 
 fn switch(routes:Route) -> Html {
@@ -17,6 +17,7 @@ fn switch(routes:Route) -> Html {
     Route::Home => html! { <HomePage /> },
     Route::Profile => html! { <ProfilePage /> },
     Route::Deposit => html! { <DepositPage /> },
+    Route::Withdraw => html! { <WithdrawPage /> },
     Route::Transfer => html! { <TransferPage/> },
     Route::Transactions => html! { <TransactionsPage /> },
     Route::Insights => html! { <InsightsPage /> },

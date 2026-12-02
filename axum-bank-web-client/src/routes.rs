@@ -12,6 +12,8 @@ pub enum Route {
   Profile,
   #[at("/deposit")]
   Deposit,
+  #[at("/withdraw")]
+  Withdraw,
   #[at("/transfer")]
   Transfer,
   #[at("/transactions")]

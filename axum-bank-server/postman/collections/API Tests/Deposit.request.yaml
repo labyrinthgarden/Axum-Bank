@@ -1,0 +1,10 @@
+$kind: http-request
+url: localhost:3000/accounts/ef0357dc-4505-494a-a566-774a42418d04/deposit
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "amount_cents": 100
+    }
+order: 3000

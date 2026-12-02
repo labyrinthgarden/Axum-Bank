@@ -46,6 +46,15 @@ pub fn home_page() -> Html {
           </div>
 
           <div class="option-container">
+            <Link<Route> to={Route::Withdraw}>
+              <button class="option-button">
+                <Icon width={"5rem".to_owned()} height={"5rem".to_owned()} data={IconData::BOOTSTRAP_CREDIT_CARD_2_BACK}/>
+              </button>
+            </Link<Route>>
+            <label>{ "Withdraw" }</label>
+          </div>
+
+          <div class="option-container">
             <Link<Route> to={Route::Transfer}>
               <button class="option-button">
                 <Icon width={"5rem".to_owned()} height={"5rem".to_owned()} data={IconData::FONT_AWESOME_SOLID_MONEY_BILL_TRANSFER}/>
